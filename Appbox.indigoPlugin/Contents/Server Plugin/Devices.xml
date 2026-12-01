@@ -1,0 +1,126 @@
+<?xml version="1.0"?>
+<Devices>
+	<!-- One device per Appbox. Sensor value = storage used (%). -->
+	<Device type="sensor" id="appboxBox">
+		<Name>Appbox</Name>
+		<ConfigUI>
+			<Field id="SupportsSensorValue" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="SupportsOnState" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsStatusRequest" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="boxId" type="menu">
+				<Label>Appbox:</Label>
+				<List class="self" method="boxList" dynamicReload="true"/>
+			</Field>
+			<Field id="boxHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Storage used and 30-day bandwidth need Live Stats enabled in the plugin config.</Label>
+			</Field>
+		</ConfigUI>
+		<States>
+		<State id="boxId"><ValueType>Integer</ValueType><TriggerLabel>Appbox ID</TriggerLabel><ControlPageLabel>Appbox ID</ControlPageLabel></State>
+		<State id="boxName"><ValueType>String</ValueType><TriggerLabel>Name</TriggerLabel><ControlPageLabel>Name</ControlPageLabel></State>
+		<State id="status"><ValueType>String</ValueType><TriggerLabel>Status</TriggerLabel><ControlPageLabel>Status</ControlPageLabel></State>
+		<State id="enabled"><ValueType>Boolean</ValueType><TriggerLabel>Enabled</TriggerLabel><ControlPageLabel>Enabled</ControlPageLabel></State>
+		<State id="planName"><ValueType>String</ValueType><TriggerLabel>Plan</TriggerLabel><ControlPageLabel>Plan</ControlPageLabel></State>
+		<State id="appSlots"><ValueType>Integer</ValueType><TriggerLabel>App Slots</TriggerLabel><ControlPageLabel>App Slots</ControlPageLabel></State>
+		<State id="usedSlots"><ValueType>Integer</ValueType><TriggerLabel>Used Slots</TriggerLabel><ControlPageLabel>Used Slots</ControlPageLabel></State>
+		<State id="freeSlots"><ValueType>Integer</ValueType><TriggerLabel>Free Slots</TriggerLabel><ControlPageLabel>Free Slots</ControlPageLabel></State>
+		<State id="storageLimitGB"><ValueType>Number</ValueType><TriggerLabel>Storage Limit (GB)</TriggerLabel><ControlPageLabel>Storage Limit (GB)</ControlPageLabel></State>
+		<State id="resourceMultiplier"><ValueType>Number</ValueType><TriggerLabel>Resource Multiplier</TriggerLabel><ControlPageLabel>Resource Multiplier</ControlPageLabel></State>
+		<State id="domain"><ValueType>String</ValueType><TriggerLabel>Hostname</TriggerLabel><ControlPageLabel>Hostname</ControlPageLabel></State>
+		<State id="storageUsedGB"><ValueType>Number</ValueType><TriggerLabel>Storage Used (GB)</TriggerLabel><ControlPageLabel>Storage Used (GB)</ControlPageLabel></State>
+		<State id="storageFreeGB"><ValueType>Number</ValueType><TriggerLabel>Storage Free (GB)</TriggerLabel><ControlPageLabel>Storage Free (GB)</ControlPageLabel></State>
+		<State id="storageUsedPct"><ValueType>Number</ValueType><TriggerLabel>Storage Used (%)</TriggerLabel><ControlPageLabel>Storage Used (%)</ControlPageLabel></State>
+		<State id="storageSoftGB"><ValueType>Number</ValueType><TriggerLabel>Storage Soft Limit (GB)</TriggerLabel><ControlPageLabel>Storage Soft Limit (GB)</ControlPageLabel></State>
+		<State id="storageHardGB"><ValueType>Number</ValueType><TriggerLabel>Storage Hard Limit (GB)</TriggerLabel><ControlPageLabel>Storage Hard Limit (GB)</ControlPageLabel></State>
+		<State id="upload30dGB"><ValueType>Number</ValueType><TriggerLabel>Upload, last 30 days (GB)</TriggerLabel><ControlPageLabel>Upload, last 30 days (GB)</ControlPageLabel></State>
+		<State id="download30dGB"><ValueType>Number</ValueType><TriggerLabel>Download, last 30 days (GB)</TriggerLabel><ControlPageLabel>Download, last 30 days (GB)</ControlPageLabel></State>
+		<State id="recentUploadMbps"><ValueType>Number</ValueType><TriggerLabel>Recent Upload (Mbps)</TriggerLabel><ControlPageLabel>Recent Upload (Mbps)</ControlPageLabel></State>
+		<State id="recentDownloadMbps"><ValueType>Number</ValueType><TriggerLabel>Recent Download (Mbps)</TriggerLabel><ControlPageLabel>Recent Download (Mbps)</ControlPageLabel></State>
+		<State id="diskIoUtil"><ValueType>Number</ValueType><TriggerLabel>Disk IO Utilisation (%)</TriggerLabel><ControlPageLabel>Disk IO Utilisation (%)</ControlPageLabel></State>
+		<State id="lowQuota"><ValueType>Boolean</ValueType><TriggerLabel>Low Quota</TriggerLabel><ControlPageLabel>Low Quota</ControlPageLabel></State>
+		<State id="throttled"><ValueType>Boolean</ValueType><TriggerLabel>Throttled</TriggerLabel><ControlPageLabel>Throttled</ControlPageLabel></State>
+		<State id="liveStats"><ValueType>String</ValueType><TriggerLabel>Live Stats Status</TriggerLabel><ControlPageLabel>Live Stats Status</ControlPageLabel></State>
+		<State id="liveStatsUpdated"><ValueType>String</ValueType><TriggerLabel>Live Stats Last Update</TriggerLabel><ControlPageLabel>Live Stats Last Update</ControlPageLabel></State>
+		<State id="apiStatus"><ValueType>String</ValueType><TriggerLabel>API Status</TriggerLabel><ControlPageLabel>API Status</ControlPageLabel></State>
+		<State id="lastUpdate"><ValueType>String</ValueType><TriggerLabel>Last Update</TriggerLabel><ControlPageLabel>Last Update</ControlPageLabel></State>
+			<State id="storageGrowthDayGB"><ValueType>Number</ValueType><TriggerLabel>Storage Growth, last 24h (GB)</TriggerLabel><ControlPageLabel>Storage Growth, last 24h (GB)</ControlPageLabel></State>
+			<State id="storageGrowthWeekGB"><ValueType>Number</ValueType><TriggerLabel>Storage Growth, last 7 days (GB)</TriggerLabel><ControlPageLabel>Storage Growth, last 7 days (GB)</ControlPageLabel></State>
+			<State id="daysUntilFull"><ValueType>Number</ValueType><TriggerLabel>Days Until Full (-1 = not filling)</TriggerLabel><ControlPageLabel>Days Until Full (-1 = not filling)</ControlPageLabel></State>
+			<State id="daysUntilFullText"><ValueType>String</ValueType><TriggerLabel>Days Until Full (text)</TriggerLabel><ControlPageLabel>Days Until Full (text)</ControlPageLabel></State>
+			<State id="domainCount"><ValueType>Integer</ValueType><TriggerLabel>Domains</TriggerLabel><ControlPageLabel>Domains</ControlPageLabel></State>
+			<State id="abuseOpen"><ValueType>Integer</ValueType><TriggerLabel>Open Abuse Reports</TriggerLabel><ControlPageLabel>Open Abuse Reports</ControlPageLabel></State>
+			<State id="abuseTotal"><ValueType>Integer</ValueType><TriggerLabel>Total Abuse Reports</TriggerLabel><ControlPageLabel>Total Abuse Reports</ControlPageLabel></State>
+			<State id="abuseLatestSubject"><ValueType>String</ValueType><TriggerLabel>Latest Abuse Report</TriggerLabel><ControlPageLabel>Latest Abuse Report</ControlPageLabel></State>
+			<State id="abuseLatestStatus"><ValueType>String</ValueType><TriggerLabel>Latest Abuse Report Status</TriggerLabel><ControlPageLabel>Latest Abuse Report Status</ControlPageLabel></State>
+			<State id="abuseLatestDate"><ValueType>String</ValueType><TriggerLabel>Latest Abuse Report Date</TriggerLabel><ControlPageLabel>Latest Abuse Report Date</ControlPageLabel></State>
+			<State id="migrationPercent"><ValueType>Number</ValueType><TriggerLabel>Migration Progress (%)</TriggerLabel><ControlPageLabel>Migration Progress (%)</ControlPageLabel></State>
+			<State id="migrationPhase"><ValueType>String</ValueType><TriggerLabel>Migration Phase</TriggerLabel><ControlPageLabel>Migration Phase</ControlPageLabel></State>
+			<State id="migrationEta"><ValueType>String</ValueType><TriggerLabel>Migration ETA</TriggerLabel><ControlPageLabel>Migration ETA</ControlPageLabel></State>
+		</States>
+		<UiDisplayStateId>sensorValue</UiDisplayStateId>
+	</Device>
+
+	<!-- One device per installed app. On/off = running; turning on/off starts/stops it. -->
+	<Device type="relay" id="appboxApp">
+		<Name>Appbox App</Name>
+		<ConfigUI>
+			<Field id="SupportsStatusRequest" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="appId" type="menu">
+				<Label>App:</Label>
+				<List class="self" method="appList" dynamicReload="true"/>
+			</Field>
+			<Field id="appHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Turning the device on/off needs the apps:lifecycle scope on your API key.</Label>
+			</Field>
+		</ConfigUI>
+		<States>
+		<State id="appInstanceId"><ValueType>Integer</ValueType><TriggerLabel>App Instance ID</TriggerLabel><ControlPageLabel>App Instance ID</ControlPageLabel></State>
+		<State id="appName"><ValueType>String</ValueType><TriggerLabel>App Name</TriggerLabel><ControlPageLabel>App Name</ControlPageLabel></State>
+		<State id="appboxId"><ValueType>Integer</ValueType><TriggerLabel>Appbox ID</TriggerLabel><ControlPageLabel>Appbox ID</ControlPageLabel></State>
+		<State id="status"><ValueType>String</ValueType><TriggerLabel>Status</TriggerLabel><ControlPageLabel>Status</ControlPageLabel></State>
+		<State id="running"><ValueType>Boolean</ValueType><TriggerLabel>Running</TriggerLabel><ControlPageLabel>Running</ControlPageLabel></State>
+		<State id="frozen"><ValueType>Boolean</ValueType><TriggerLabel>Frozen</TriggerLabel><ControlPageLabel>Frozen</ControlPageLabel></State>
+		<State id="version"><ValueType>String</ValueType><TriggerLabel>Version</TriggerLabel><ControlPageLabel>Version</ControlPageLabel></State>
+		<State id="latestVersion"><ValueType>String</ValueType><TriggerLabel>Latest Version</TriggerLabel><ControlPageLabel>Latest Version</ControlPageLabel></State>
+		<State id="updateAvailable"><ValueType>Boolean</ValueType><TriggerLabel>Update Available</TriggerLabel><ControlPageLabel>Update Available</ControlPageLabel></State>
+		<State id="appSlots"><ValueType>Integer</ValueType><TriggerLabel>App Slots</TriggerLabel><ControlPageLabel>App Slots</ControlPageLabel></State>
+		<State id="boostSlots"><ValueType>Integer</ValueType><TriggerLabel>Boost Slots</TriggerLabel><ControlPageLabel>Boost Slots</ControlPageLabel></State>
+		<State id="boostMaxSlots"><ValueType>Integer</ValueType><TriggerLabel>Max Boost Slots</TriggerLabel><ControlPageLabel>Max Boost Slots</ControlPageLabel></State>
+		<State id="url"><ValueType>String</ValueType><TriggerLabel>URL</TriggerLabel><ControlPageLabel>URL</ControlPageLabel></State>
+		<State id="apiStatus"><ValueType>String</ValueType><TriggerLabel>API Status</TriggerLabel><ControlPageLabel>API Status</ControlPageLabel></State>
+		<State id="lastUpdate"><ValueType>String</ValueType><TriggerLabel>Last Update</TriggerLabel><ControlPageLabel>Last Update</ControlPageLabel></State>
+			<State id="liveState"><ValueType>String</ValueType><TriggerLabel>Live State</TriggerLabel><ControlPageLabel>Live State</ControlPageLabel></State>
+			<State id="cpuPct"><ValueType>Number</ValueType><TriggerLabel>CPU (%)</TriggerLabel><ControlPageLabel>CPU (%)</ControlPageLabel></State>
+			<State id="memPct"><ValueType>Number</ValueType><TriggerLabel>Memory (%)</TriggerLabel><ControlPageLabel>Memory (%)</ControlPageLabel></State>
+			<State id="diskReadMBs"><ValueType>Number</ValueType><TriggerLabel>Disk Read (MB/s)</TriggerLabel><ControlPageLabel>Disk Read (MB/s)</ControlPageLabel></State>
+			<State id="diskWriteMBs"><ValueType>Number</ValueType><TriggerLabel>Disk Write (MB/s)</TriggerLabel><ControlPageLabel>Disk Write (MB/s)</ControlPageLabel></State>
+			<State id="netDownMbps"><ValueType>Number</ValueType><TriggerLabel>Network Down (Mbps)</TriggerLabel><ControlPageLabel>Network Down (Mbps)</ControlPageLabel></State>
+			<State id="netUpMbps"><ValueType>Number</ValueType><TriggerLabel>Network Up (Mbps)</TriggerLabel><ControlPageLabel>Network Up (Mbps)</ControlPageLabel></State>
+			<State id="resourceStatsUpdated"><ValueType>String</ValueType><TriggerLabel>Resource Stats Last Update</TriggerLabel><ControlPageLabel>Resource Stats Last Update</ControlPageLabel></State>
+			<State id="jobStatus"><ValueType>String</ValueType><TriggerLabel>Job Status</TriggerLabel><ControlPageLabel>Job Status</ControlPageLabel></State>
+			<State id="lastJobResult"><ValueType>String</ValueType><TriggerLabel>Last Job Result</TriggerLabel><ControlPageLabel>Last Job Result</ControlPageLabel></State>
+			<State id="ports"><ValueType>String</ValueType><TriggerLabel>Ports</TriggerLabel><ControlPageLabel>Ports</ControlPageLabel></State>
+			<State id="domains"><ValueType>String</ValueType><TriggerLabel>Domains</TriggerLabel><ControlPageLabel>Domains</ControlPageLabel></State>
+			<State id="domainsSSL"><ValueType>Boolean</ValueType><TriggerLabel>All Domains Have SSL</TriggerLabel><ControlPageLabel>All Domains Have SSL</ControlPageLabel></State>
+		</States>
+		<UiDisplayStateId>onOffState</UiDisplayStateId>
+	</Device>
+	<!-- Account-wide Appbox notifications (needs Live Stats). -->
+	<Device type="custom" id="appboxNotifications">
+		<Name>Appbox Notifications</Name>
+		<ConfigUI>
+			<Field id="notifHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Shows the notifications from the Appbox dashboard's bell. Needs Live Stats enabled in the plugin config.</Label>
+			</Field>
+		</ConfigUI>
+		<States>
+			<State id="unreadCount"><ValueType>Integer</ValueType><TriggerLabel>Unread Notifications</TriggerLabel><ControlPageLabel>Unread Notifications</ControlPageLabel></State>
+			<State id="lastMessage"><ValueType>String</ValueType><TriggerLabel>Last Notification</TriggerLabel><ControlPageLabel>Last Notification</ControlPageLabel></State>
+			<State id="lastType"><ValueType>String</ValueType><TriggerLabel>Last Notification Type</TriggerLabel><ControlPageLabel>Last Notification Type</ControlPageLabel></State>
+			<State id="lastAction"><ValueType>String</ValueType><TriggerLabel>Last Notification Action</TriggerLabel><ControlPageLabel>Last Notification Action</ControlPageLabel></State>
+			<State id="lastTime"><ValueType>String</ValueType><TriggerLabel>Last Notification Time</TriggerLabel><ControlPageLabel>Last Notification Time</ControlPageLabel></State>
+			<State id="lastId"><ValueType>Integer</ValueType><TriggerLabel>Last Notification ID</TriggerLabel><ControlPageLabel>Last Notification ID</ControlPageLabel></State>
+		</States>
+		<UiDisplayStateId>unreadCount</UiDisplayStateId>
+	</Device>
+</Devices>

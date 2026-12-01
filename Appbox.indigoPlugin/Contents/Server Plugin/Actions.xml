@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<Actions>
+	<Action id="restartApp" deviceFilter="self.appboxApp">
+		<Name>Restart App</Name>
+		<CallbackMethod>actionAppOperation</CallbackMethod>
+	</Action>
+	<Action id="freezeApp" deviceFilter="self.appboxApp">
+		<Name>Freeze App</Name>
+		<CallbackMethod>actionAppOperation</CallbackMethod>
+	</Action>
+	<Action id="unfreezeApp" deviceFilter="self.appboxApp">
+		<Name>Unfreeze App</Name>
+		<CallbackMethod>actionAppOperation</CallbackMethod>
+	</Action>
+	<Action id="updateApp" deviceFilter="self.appboxApp">
+		<Name>Update App to Latest Version</Name>
+		<CallbackMethod>actionUpdateApp</CallbackMethod>
+	</Action>
+	<Action id="sep1"/>
+	<Action id="runCustomAction" deviceFilter="self.appboxApp">
+		<Name>Run App Custom Action</Name>
+		<CallbackMethod>actionRunCustom</CallbackMethod>
+		<ConfigUI>
+			<Field id="customActionId" type="menu">
+				<Label>Action:</Label>
+				<List class="self" method="customActionList" dynamicReload="true"/>
+			</Field>
+			<Field id="fieldsJson" type="textfield" defaultValue="{}">
+				<Label>Fields (JSON):</Label>
+			</Field>
+			<Field id="confirm" type="checkbox" defaultValue="false">
+				<Label>Confirm:</Label>
+				<Description>Required for actions Appbox marks as needing confirmation</Description>
+			</Field>
+			<Field id="scopeHelp" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Needs custom_actions:read and custom_actions:execute scopes.</Label>
+			</Field>
+		</ConfigUI>
+	</Action>
+	<Action id="sep2"/>
+	<Action id="markNotificationsRead">
+		<Name>Mark All Appbox Notifications Read</Name>
+		<CallbackMethod>actionMarkNotificationsRead</CallbackMethod>
+	</Action>
+	<Action id="refreshNow">
+		<Name>Refresh All Appbox Devices</Name>
+		<CallbackMethod>actionRefresh</CallbackMethod>
+	</Action>
+</Actions>

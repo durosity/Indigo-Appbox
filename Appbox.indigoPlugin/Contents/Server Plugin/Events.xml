@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<Events>
+	<Event id="appStoppedUnexpectedly"><Name>App Stopped Unexpectedly</Name><ConfigUI>
+			<Field id="deviceId" type="menu" defaultValue="any">
+				<Label>Device:</Label>
+				<List class="self" method="appDeviceListAny" dynamicReload="true"/>
+			</Field>
+	</ConfigUI></Event>
+	<Event id="appUpdateAvailable"><Name>App Update Available</Name><ConfigUI>
+			<Field id="deviceId" type="menu" defaultValue="any">
+				<Label>Device:</Label>
+				<List class="self" method="appDeviceListAny" dynamicReload="true"/>
+			</Field>
+	</ConfigUI></Event>
+	<Event id="sep1"/>
+	<Event id="boxStatusChanged"><Name>Appbox Status Changed</Name><ConfigUI>
+			<Field id="deviceId" type="menu" defaultValue="any">
+				<Label>Device:</Label>
+				<List class="self" method="boxDeviceListAny" dynamicReload="true"/>
+			</Field>
+	</ConfigUI></Event>
+	<Event id="storageThreshold"><Name>Storage Used Exceeds Threshold</Name><ConfigUI>
+			<Field id="deviceId" type="menu" defaultValue="any">
+				<Label>Device:</Label>
+				<List class="self" method="boxDeviceListAny" dynamicReload="true"/>
+			</Field>
+			<Field id="threshold" type="textfield" defaultValue="90">
+				<Label>Threshold (%):</Label>
+			</Field>
+	</ConfigUI></Event>
+	<Event id="boxAlert"><Name>Appbox Low Quota / Throttled</Name><ConfigUI>
+			<Field id="deviceId" type="menu" defaultValue="any">
+				<Label>Device:</Label>
+				<List class="self" method="boxDeviceListAny" dynamicReload="true"/>
+			</Field>
+			<Field id="alertType" type="menu" defaultValue="any">
+				<Label>Alert:</Label>
+				<List>
+					<Option value="any">Either</Option>
+					<Option value="lowQuota">Low quota flagged</Option>
+					<Option value="throttled">Throttled</Option>
+				</List>
+			</Field>
+	</ConfigUI></Event>
+	<Event id="appResourceHigh"><Name>App CPU / Memory High</Name><ConfigUI>
+			<Field id="deviceId" type="menu" defaultValue="any">
+				<Label>Device:</Label>
+				<List class="self" method="appDeviceListAny" dynamicReload="true"/>
+			</Field>
+			<Field id="metric" type="menu" defaultValue="cpu">
+				<Label>Measure:</Label>
+				<List><Option value="cpu">CPU</Option><Option value="mem">Memory</Option></List>
+			</Field>
+			<Field id="threshold" type="textfield" defaultValue="90"><Label>At or above (%):</Label></Field>
+			<Field id="minutes" type="textfield" defaultValue="5"><Label>For at least (minutes):</Label></Field>
+			<Field id="resHelp" type="label" fontSize="small" fontColor="darkgray"><Label>Checked about once a minute. Fires once per spell above the threshold.</Label></Field>
+	</ConfigUI></Event>
+	<Event id="appJobFailed"><Name>App Job Failed (install/update/uninstall)</Name><ConfigUI>
+			<Field id="deviceId" type="menu" defaultValue="any">
+				<Label>Device:</Label>
+				<List class="self" method="appDeviceListAny" dynamicReload="true"/>
+			</Field>
+	</ConfigUI></Event>
+	<Event id="sepApp"/>
+	<Event id="storageDaysUntilFull"><Name>Storage Projected Full Within</Name><ConfigUI>
+			<Field id="deviceId" type="menu" defaultValue="any">
+				<Label>Device:</Label>
+				<List class="self" method="boxDeviceListAny" dynamicReload="true"/>
+			</Field>
+			<Field id="days" type="textfield" defaultValue="30"><Label>Days:</Label></Field>
+			<Field id="daysHelp" type="label" fontSize="small" fontColor="darkgray"><Label>Based on growth over the last 7 days.</Label></Field>
+	</ConfigUI></Event>
+	<Event id="abuseReportNew"><Name>New Abuse Report</Name><ConfigUI>
+			<Field id="deviceId" type="menu" defaultValue="any">
+				<Label>Device:</Label>
+				<List class="self" method="boxDeviceListAny" dynamicReload="true"/>
+			</Field>
+	</ConfigUI></Event>
+	<Event id="sepNotif"/>
+	<Event id="notificationReceived"><Name>Appbox Notification Received</Name><ConfigUI>
+			<Field id="typeFilter" type="menu" defaultValue="any">
+				<Label>Type:</Label>
+				<List>
+					<Option value="any">Any</Option>
+					<Option value="instance">App</Option>
+					<Option value="cylo">Appbox</Option>
+					<Option value="UIUpdate">Dashboard update</Option>
+				</List>
+			</Field>
+			<Field id="textContains" type="textfield" defaultValue=""><Label>Text contains:</Label></Field>
+			<Field id="notifHelp2" type="label" fontSize="small" fontColor="darkgray"><Label>Leave blank to match everything. Not case sensitive.</Label></Field>
+	</ConfigUI></Event>
+	<Event id="sep2"/>
+	<Event id="liveStatsAuthFailed"><Name>Live Stats Login Failed</Name></Event>
+</Events>

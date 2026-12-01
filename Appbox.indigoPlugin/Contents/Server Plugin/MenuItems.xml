@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<MenuItems>
+	<MenuItem id="refresh"><Name>Refresh Now</Name><CallbackMethod>menuRefresh</CallbackMethod></MenuItem>
+	<MenuItem id="createDevices"><Name>Create Devices for All Apps Now</Name><CallbackMethod>menuCreateDevices</CallbackMethod></MenuItem>
+	<MenuItem id="renameDevices"><Name>Rename Devices to Match Names</Name><CallbackMethod>menuRenameDevices</CallbackMethod></MenuItem>
+	<MenuItem id="testKey"><Name>Test API Key (log scopes)</Name><CallbackMethod>menuTestKey</CallbackMethod></MenuItem>
+	<MenuItem id="reconnectLive"><Name>Reconnect Live Stats</Name><CallbackMethod>menuReconnectLive</CallbackMethod></MenuItem>
+	<MenuItem id="sep1"/>
+	<MenuItem id="toggleDebug"><Name>Toggle Debug Logging</Name><CallbackMethod>menuToggleDebug</CallbackMethod></MenuItem>
+</MenuItems>

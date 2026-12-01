@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<PluginConfig>
+	<Field id="apiHeading" type="label" fontColor="black"><Label>Official Developer API</Label></Field>
+	<Field id="apiKey" type="textfield" secure="true" defaultValue="">
+		<Label>API key:</Label>
+	</Field>
+	<Field id="apiKeyHelp" type="label" fontSize="small" fontColor="darkgray">
+		<Label>Create in the Appbox dashboard under Account → API keys. Monitoring needs apps:read. Add apps:lifecycle (start/stop/restart/freeze), apps:version (update) and custom_actions:read/execute for control.</Label>
+	</Field>
+	<Field id="pollInterval" type="textfield" defaultValue="120">
+		<Label>Poll every (seconds):</Label>
+	</Field>
+
+	<Field id="autoCreateDevices" type="checkbox" defaultValue="false">
+		<Label>Auto-create devices:</Label>
+		<Description>Add a device for each Appbox and installed app</Description>
+	</Field>
+	<Field id="deviceFolder" type="textfield" defaultValue="Appbox" visibleBindingId="autoCreateDevices" visibleBindingValue="true">
+		<Label>In folder:</Label>
+	</Field>
+	<Field id="autoCreateHelp" type="label" fontSize="small" fontColor="darkgray" visibleBindingId="autoCreateDevices" visibleBindingValue="true">
+		<Label>Checked every poll, so newly installed apps get a device too. Existing devices are never renamed, moved or deleted. Leave the folder blank for no folder.</Label>
+	</Field>
+
+	<Field id="namingHeading" type="label" fontColor="black"><Label>Device names</Label></Field>
+	<Field id="boxNameTemplate" type="textfield" defaultValue="Appbox {boxname}">
+		<Label>Appbox devices:</Label>
+	</Field>
+	<Field id="appNameTemplate" type="textfield" defaultValue="Appbox {appname}">
+		<Label>App devices:</Label>
+	</Field>
+	<Field id="noticesName" type="textfield" defaultValue="Appbox Notifications">
+		<Label>Notifications device:</Label>
+	</Field>
+	<Field id="namingHelp" type="label" fontSize="small" fontColor="darkgray">
+		<Label>Placeholders: {boxname}, {boxid}, {plan}; apps also {appname}, {appid}, {version}. For example "Appbox - {appname}". Used for new devices; run Plugins → Appbox → Rename Devices to Match Names to apply to existing ones. Leave blank for the default.</Label>
+	</Field>
+
+	<Field id="sep1" type="separator"/>
+	<Field id="liveHeading" type="label" fontColor="black"><Label>Live Stats (storage used and bandwidth)</Label></Field>
+	<Field id="liveWarning" type="label" fontSize="small" fontColor="darkgray">
+		<Label>Uses the dashboard's own unofficial connection, signed in with your account login. It may break if Appbox changes their dashboard; the rest of the plugin keeps working if it does.</Label>
+	</Field>
+	<Field id="liveStatsEnabled" type="checkbox" defaultValue="false">
+		<Label>Enable live stats:</Label>
+	</Field>
+	<Field id="email" type="textfield" defaultValue="" visibleBindingId="liveStatsEnabled" visibleBindingValue="true">
+		<Label>Appbox email:</Label>
+	</Field>
+	<Field id="password" type="textfield" secure="true" defaultValue="" visibleBindingId="liveStatsEnabled" visibleBindingValue="true">
+		<Label>Appbox password:</Label>
+	</Field>
+	<Field id="storePassword" type="checkbox" defaultValue="true" visibleBindingId="liveStatsEnabled" visibleBindingValue="true">
+		<Label>Keep password:</Label>
+		<Description>Re-login automatically when the session expires</Description>
+	</Field>
+	<Field id="storePasswordHelp" type="label" fontSize="small" fontColor="darkgray" visibleBindingId="liveStatsEnabled" visibleBindingValue="true">
+		<Label>Untick to discard the password after signing in. You'll need to re-enter it when the session expires (about 30 days). Accounts with 2FA aren't supported yet.</Label>
+	</Field>
+
+	<Field id="sep2" type="separator"/>
+	<Field id="showDebugInfo" type="checkbox" defaultValue="false">
+		<Label>Debug logging:</Label>
+	</Field>
+</PluginConfig>
