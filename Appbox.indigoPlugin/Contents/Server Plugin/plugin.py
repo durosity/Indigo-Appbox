@@ -768,6 +768,23 @@ class Plugin(indigo.PluginBase):
             self._update(dev, {"unreadCount": int(body.get("unread") or 0)})
         for item in items:
             self._apply_notification(item)
+        # A device created after notifications were first seen would otherwise stay
+        # blank until the next new one arrives: fill it with the latest, no trigger.
+        if items:
+            latest = items[-1]
+            for dev in devs:
+                if not dev.states.get("lastId"):
+                    self._update(dev, self._notification_values(latest))
+
+    @staticmethod
+    def _notification_values(n):
+        return {
+            "lastId": int(n.get("id") or 0),
+            "lastMessage": n.get("content") or "",
+            "lastType": n.get("type") or "",
+            "lastAction": n.get("action") or "",
+            "lastTime": (n.get("created_at") or "").replace("T", " ")[:19],
+        }
 
     def _apply_notification(self, n, unread_count=None):
         nid = int(n.get("id") or 0)

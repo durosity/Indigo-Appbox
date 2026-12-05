@@ -1,8 +1,14 @@
 # Changelog
 
+## 1.00.0
+
+Renumbered for the Indigo Plugin Store, which allows at most 8 characters in a version. Replaces v2026.12.01.001.
+
+- Fixed: an Appbox Notifications device created after the plugin had already seen your notifications stayed blank until a new one arrived. It now shows the latest notification straight away (without firing triggers).
+
 ## v2026.12.01.001
 
-First public release. Versions now use the date format `YYYY.MM.DD.NNN`.
+First public release.
 
 - Official Developer API: Appbox and app devices, start/stop/restart/freeze/unfreeze, update to latest, custom actions
 - Optional live stats via the dashboard's WebSockets: storage used and trend, days until full, 30-day bandwidth, per-app CPU/memory/disk/network, instant running/stopped, job progress, ports, migration progress
